@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Virtual Gifts</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Script&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: linear-gradient(135deg, #f9c5d1, #cfe9ff);
+      overflow: hidden;
+    }
+
+    .heart-bg {
+      position: absolute;
+      bottom: -20px;
+      font-size: 16px;
+      opacity: 0.4;
+      animation: floatUp 12s linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(0); }
+      to { transform: translateY(-120vh); }
+    }
+
+    .card {
+      background: #ffffff;
+      width: 360px;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 24px;
+      border-radius: 22px;
+      box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+      text-align: center;
+      animation: fadeIn 0.8s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    h1 { font-size: 22px; margin-bottom: 8px; color: #444; }
+    .subtitle { font-size: 13px; color: #888; margin-bottom: 14px; }
+    p { font-size: 15px; color: #555; }
+
+    .buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+
+    button {
+      padding: 10px 16px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      font-size: 14px;
+      background: #8ecae6;
+      color: #ffffff;
+      transition: transform 0.2s ease;
+    }
+
+    button:hover { transform: scale(1.05); }
+    .yes { background: #f497b6; }
+    .yes:hover { animation: pulse 1s infinite; }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+      100% { transform: scale(1); }
+    }
+
+    .hidden { display: none; }
+
+    .content-box {
+      background: #f9f9f9;
+      padding: 18px;
+      border-radius: 16px;
+      font-size: 14px;
+      color: #444;
+      margin: 16px 0;
+    }
+
+    .letter-text {
+      font-family: 'Playfair Script', cursive;
+      font-size: 16px;
+      line-height: 1.7;
+      text-align: left;
+      white-space: pre-line;
+    }
+
+    a { color: #2563eb; text-decoration: none; font-weight: 500; }
+
+    /* Jar */
+    .jar {
+      width: 200px;
+      height: 260px;
+      border: 4px solid #f497b6;
+      border-radius: 20px 20px 30px 30px;
+      margin: 0 auto 16px;
+      position: relative;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .jar::before {
+      content: '';
+      position: absolute;
+      top: -18px;
+      left: 20px;
+      right: 20px;
+      height: 20px;
+      border-radius: 12px;
+      background: #f497b6;
+    }
+
+    .jar-heart {
+      position: absolute;
+      font-size: 22px;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+
+    .jar-heart:hover { transform: scale(1.2); }
+
+    .compliment {
+      font-size: 13px;
+      color: #444;
+      margin-top: 10px;
+      min-height: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="heart-bg" style="left:15%">💗</div>
+  <div class="heart-bg" style="left:45%; animation-delay:3s">💙</div>
+  <div class="heart-bg" style="left:75%; animation-delay:6s">💗</div>
+
+  <!-- START -->
+  <div class="card" id="start">
+    <h1 id="greeting">Hi, Baby!</h1>
+    <div class="subtitle">I made these just for you.</div>
+    <p>Do you want to see my gifts?</p>
+    <div class="buttons">
+      <button class="yes" onclick="goTo('menu')">YES PLEASE</button>
+      <button onclick="goTo('nope')">NO, DONT WANNA</button>
+    </div>
+  </div>
+
+  <!-- NO -->
+  <div class="card hidden" id="nope">
+    <p style="font-size:48px">😢</p>
+    <p>Okay… I will be right here when you are ready.</p>
+    <button class="yes" onclick="goTo('start')">Go Back</button>
+  </div>
+
+  <!-- MENU -->
+  <div class="card hidden" id="menu">
+    <h1>My Little Gifts</h1>
+    <p>Choose one, baby</p>
+    <div class="buttons">
+      <button class="yes" onclick="goTo('letter')">💌 Letter</button>
+      <button onclick="goTo('flowers')">🌸 Flowers</button>
+      <button class="yes" onclick="goTo('music')">🎵 Music</button>
+    </div>
+    <br />
+    <button onclick="goTo('start')">Back</button>
+  </div>
+
+  <!-- LETTER -->
+  <div class="card hidden" id="letter">
+    <h1>My Letter For You</h1>
+    <div class="content-box letter-text">
+Sometimes I still can’t believe the probability of us. Out of all the lives we could have lived, all the paths we could have taken, we somehow found each other. Even now, it still amazes me how close yet far we were—how you could be just meters away from me, and yet it took so much time, patience, and waiting for us to finally be us. Loving you taught me that distance isn’t just measured in miles, but in timing, growth, and readiness.
+
+Now everything feels like it’s moving too fast. Time is suddenly rushing forward, and it scares me how short one lifetime feels when I think about how much I want to experience with you. At the same time, I’ve never been this excited to close this distance, to finally exist in the same space as you, to wake up and not have to count days or screens between us. I want the ordinary days with you—the quiet ones, the tiring ones, the ones that don’t feel special to anyone else but mean everything to us.
+
+Before you, when I imagined my future, it was always about leaving. Studying harder, becoming a doctor, building a life where I was strong, independent, and self-made. It was ambitious and driven, and I was proud of that dream. But I never admitted how lonely it felt. I don’t even know if I would have felt fulfilled achieving all of that alone. I wonder sometimes if success would have been enough without someone to come home to, without someone to share the weight and the joy with.
+
+You changed the way I see my future. You made life feel easier—not because it became simple, but because it became shared. You made happiness feel quieter and warmer. You made me realize that there is strength in choosing a life built on love, care, and presence. For the first time, the idea of staying—of building a home, of taking care of you and our future child—feels just as meaningful, just as fulfilling. And that surprised me in the best way.
+
+With you, my future feels less scary. Failure doesn’t feel like the end anymore. I know that even if I fall, I won’t fall alone. You are someone who would catch me, sit with me, and help me stand again without judgment. Loving you gave me a kind of safety I didn’t know I needed—the kind that doesn’t limit me, but makes me braver.
+
+I love you, baby. I’m so thankful we reached this first milestone together, even if from a distance. I know this is only the beginning, and there are so many more moments waiting for us. Even though it hurts that I can’t spend this special day with you in person, just reaching this day with you already means everything to me. We made it here. We chose each other. And that’s enough for now.
+
+Happy anniversary, my love. I choose you—today, and in all the days that follow.
+    </div>
+    <button class="yes" onclick="goTo('menu')">Back</button>
+  </div>
+
+  <!-- FLOWERS -->
+  <div class="card hidden" id="flowers">
+    <h1>Compliment Jar</h1>
+    <div class="jar" id="jar"></div>
+    <div class="compliment" id="compliment">Tap a heart 🤍</div>
+    <button onclick="goTo('menu')">Back</button>
+  </div>
+
+  <!-- MUSIC -->
+  <div class="card hidden" id="music">
+    <h1>Music Just For Us</h1>
+    <div class="content-box">
+      <p>This playlist is made with you in mind.</p>
+      <p><a href="https://open.spotify.com/playlist/2KQYQX1umMoYFv1jBlGPxz?si=OEAMUl-rRw6QmfmFQMrQvQ" target="_blank">Open our Spotify playlist</a></p>
+    </div>
+    <button class="yes" onclick="goTo('end')">Done</button>
+  </div>
+
+  <!-- END -->
+  <div class="card hidden" id="end">
+    <h1>Thank you for opening my gifts</h1>
+    <p>I hope you felt how much you are loved.</p>
+    <button class="yes" onclick="goTo('start')">Start Again</button>
+  </div>
+
+  <script>
+    const compliments = [
+      "I love you",
+      "I miss you. This distance is disrespectful.",
+      "You’re so pretty and so handsome.",
+      "Why are you not kissing me right now?",
+      "I’m sad because you’re not here",
+      "I just want your face close to my face",
+      "Please come here and ruin my ability to think.",
+      "You make me feel soft",
+      "I miss your touch. My hands are unemployed without you.",
+      "Kiss me until I forget what time it is.",
+      "I want you so bad it’s actually embarrassing.",
+      "Impregnate me. Or at least hold me like you might.",
+      "Why are you so attractive. This feels targeted.",
+      "I hate that I have to miss you.",
+      "Being away from you should be illegal.",
+      "I just want to be in your arms and nowhere else."
+    ];
+
+    const jar = document.getElementById('jar');
+    const complimentBox = document.getElementById('compliment');
+
+    compliments.forEach(text => {
+      const heart = document.createElement('div');
+      heart.className = 'jar-heart';
+      heart.textContent = '💗';
+      heart.style.left = Math.random() * 160 + 'px';
+      heart.style.top = Math.random() * 200 + 'px';
+      heart.onclick = () => complimentBox.textContent = text;
+      jar.appendChild(heart);
+    });
+
+    function goTo(id) {
+      document.querySelectorAll('.card').forEach(c => c.classList.add('hidden'));
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    const hour = new Date().getHours();
+    const greeting = document.getElementById('greeting');
+    if (hour < 12) greeting.textContent = 'Good morning, baby';
+    else if (hour < 18) greeting.textContent = 'Good afternoon, baby';
+    else greeting.textContent = 'Good evening, my love';
+  </script>
+
+</body>
+</html>
